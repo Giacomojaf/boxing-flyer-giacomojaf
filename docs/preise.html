@@ -989,84 +989,6 @@ src="https://www.facebook.com/tr?id=1053131573915653&ev=PageView&noscript=1"
 
 </div>
 
-<!-- BUCHUNG -->
-<div class="buchung-wrap" id="buchung-section">
-
-  <!-- Paket Summary -->
-  <div class="buchung-paket">
-    <div>
-      <div style="font-size:10px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:#4caf80;margin-bottom:4px;" id="buchung-paket-label">Ausgewähltes Paket</div>
-      <div class="buchung-paket-name" id="buchung-paket-name">Standard</div>
-    </div>
-    <div style="text-align:right;">
-      <div class="buchung-paket-preis"><sup style="font-family:Inter;font-size:14px;font-weight:700;color:rgba(76,175,128,0.70);">CHF </sup><span id="buchung-paket-preis">720</span></div>
-      <div style="font-size:11px;font-weight:600;color:rgba(76,175,128,0.55);" id="buchung-paket-info">beinhaltet 8 Sessions</div>
-    </div>
-  </div>
-
-  <!-- Form -->
-  <div id="buchung-form">
-    <div class="buchung-fields">
-      <input class="buchung-input" id="b-name" type="text" placeholder="Vollständiger Name *" required>
-      <input class="buchung-input" id="b-email" type="email" placeholder="Email-Adresse *" required>
-      <input class="buchung-input" id="b-phone" type="tel" placeholder="Telefon / WhatsApp *" required>
-      <input class="buchung-input" id="b-adresse" type="text" placeholder="Strasse und Hausnummer *" required>
-      <input class="buchung-input" id="b-plz" type="text" placeholder="PLZ und Ort *" required>
-    </div>
-
-    <div class="agb-row">
-      <input type="checkbox" id="agb-check">
-      <label for="agb-check" id="label-agb-check">Ich habe die <a href="/agb.html" target="_blank">AGB & Stornobedingungen</a> gelesen und akzeptiere diese verbindlich.</label>
-    </div>
-    <div class="agb-row" style="margin-top:8px;">
-      <input type="checkbox" id="vertrag-check">
-      <label for="vertrag-check" id="label-vertrag-check">Ich bestätige, dass das Abo für die gewählte Laufzeit verbindlich ist.</label>
-    </div>
-
-    <button class="buchung-btn" id="buchung-btn" onclick="submitBuchung()">JETZT BUCHEN →</button>
-    <div id="buchung-error" style="display:none;margin-top:12px;text-align:center;font-size:13px;font-weight:700;color:#ff8080;"></div>
-  </div>
-
-  <!-- Success -->
-  <div class="success-wrap" id="buchung-success">
-    <div class="success-icon">🥊</div>
-    <div class="success-title">BUCHUNG BESTÄTIGT</div>
-    <div class="success-sub">Bestätigungs-Email wurde an dich gesendet. Ich melde mich innerhalb von 24 Stunden auf WhatsApp um den Trainingsstart zu koordinieren.</div>
-
-    <div class="iban-box" style="display:none !important;">
-      <div class="iban-row">
-        <div class="iban-label">Empfänger</div>
-        <div class="iban-val">Giacomo Andrea La Rocca</div>
-      </div>
-      <div class="iban-row">
-        <div class="iban-label">Ort</div>
-        <div class="iban-val">8050 Zürich</div>
-      </div>
-      <div class="iban-row">
-        <div class="iban-label">IBAN</div>
-        <div class="iban-val" id="success-iban">CH34 0070 0114 9053 9000 6</div>
-      </div>
-      <div class="iban-row">
-        <div class="iban-label">Betrag</div>
-        <div class="iban-val green">CHF <span id="success-betrag">720</span></div>
-      </div>
-      <div class="iban-row">
-        <div class="iban-label">Zahlungsreferenz</div>
-        <div class="iban-val" id="success-referenz">Name_Paket</div>
-      </div>
-      <div class="iban-row">
-        <div class="iban-label">Verwendungszweck</div>
-        <div class="iban-val" id="success-zweck">Abo Private Boxing Zürich</div>
-      </div>
-    </div>
-
-    <div style="font-size:13px;font-weight:600;color:rgba(200,232,255,0.50);line-height:1.7;">
-      Ich melde mich innerhalb von 24 Stunden um den Trainingsstart zu koordinieren.
-    </div>
-  </div>
-
-</div>
-
 <!-- EINZELSTUNDE -->
 <div class="einzelstunde" id="einzelstunde-card" onclick="selectAngebot('einzelstunde', this)">
   <div>
@@ -1227,127 +1149,17 @@ function clearAllSelected() {
   document.querySelectorAll('.card, .einzelstunde, .gruppe-karte, #schnupper-card').forEach(c => c.classList.remove('selected'));
 }
 
-function openBuchungForm(paket) {
-  selectedPaket = paket;
-  const mode  = window._currentMode || 'home';
-  const lang  = window._currentLang || 'de';
-  const preis = preisData[mode][paket];
-  const info  = (lang === 'en' && paketeEN[paket]) ? paketeEN[paket] : pakete[paket];
 
-  document.getElementById('buchung-paket-name').textContent = info.name;
-  document.getElementById('buchung-paket-preis').textContent = preis;
-  document.getElementById('buchung-paket-info').textContent = info.sessions;
-
-  document.getElementById('buchung-form').style.display = 'block';
-  document.getElementById('buchung-success').classList.remove('visible');
-  document.getElementById('buchung-error').style.display = 'none';
-
-  const section = document.getElementById('buchung-section');
-
-  // Move form below the relevant section
-  let anchor;
-  if (paket === 'erstraining') {
-    anchor = document.getElementById('schnupper-card');
-  } else if (['starter','standard','premium','pro','elite'].includes(paket)) {
-    anchor = document.getElementById('abo-container');
-  } else if (paket === 'einzelstunde') {
-    anchor = document.getElementById('einzelstunde-card');
-  } else if (['gruppe2','gruppe4','gruppe6'].includes(paket)) {
-    anchor = document.getElementById('gruppe-container');
-  }
-  if (anchor && anchor.nextElementSibling !== section) {
-    anchor.insertAdjacentElement('afterend', section);
-  }
-
-  section.classList.add('visible');
-  setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
-}
+const BUCHUNG_URL = '/#booking';
 
 function selectCard(el, paket) {
-  clearAllSelected();
-  el.classList.add('selected');
-  openBuchungForm(paket);
+  window.location.href = BUCHUNG_URL;
 }
 
 function selectAngebot(paket, el) {
-  clearAllSelected();
-  if (el) el.classList.add('selected');
-  openBuchungForm(paket);
+  window.location.href = BUCHUNG_URL;
 }
 
-function submitBuchung() {
-  const name    = document.getElementById('b-name').value.trim();
-  const email   = document.getElementById('b-email').value.trim();
-  const phone   = document.getElementById('b-phone').value.trim();
-  const adresse = document.getElementById('b-adresse').value.trim();
-  const plz     = document.getElementById('b-plz').value.trim();
-  const agb     = document.getElementById('agb-check').checked;
-  const vertrag = document.getElementById('vertrag-check').checked;
-  const errEl = document.getElementById('buchung-error');
-
-  if (!name || !email || !phone || !adresse || !plz) {
-    errEl.textContent = 'Bitte alle Felder ausfüllen.';
-    errEl.style.display = 'block'; return;
-  }
-  if (!agb) {
-    errEl.textContent = 'Bitte AGB akzeptieren.';
-    errEl.style.display = 'block'; return;
-  }
-  if (!vertrag) {
-    errEl.textContent = 'Bitte Vertragsbedingungen bestätigen.';
-    errEl.style.display = 'block'; return;
-  }
-  errEl.style.display = 'none';
-
-  const mode  = window._currentMode || 'home';
-  const preis = preisData[mode][selectedPaket];
-  const info  = pakete[selectedPaket];
-  const datum = new Date().toLocaleDateString('de-CH');
-  const referenz = info.name;
-  const ortLabel = { online: 'über Videocall', home: 'zu Hause & Outdoor', gym: 'im Boxgym' };
-
-  const btn = document.getElementById('buchung-btn');
-  btn.disabled = true;
-  btn.textContent = 'Wird gesendet...';
-
-  emailjs.init(EMAILJS_PUBLIC_KEY);
-
-  const isGruppe = selectedPaket.startsWith('gruppe');
-  const params = {
-    kunde_name:    name,
-    kunde_email:   email,
-    kunde_phone:   phone,
-    kunde_adresse: adresse + ', ' + plz,
-    paket:        isGruppe ? info.name : info.name + ' Abo',
-    sessions:     isGruppe ? '1 Session' : info.sessions,
-    preis:        'CHF ' + preis,
-    trainingsort: ortLabel[mode],
-    buchungstyp:  isGruppe ? 'Gruppentraining' : 'Abo',
-    referenz:     isGruppe ? info.name : info.name + ' Abo',
-    datum:        datum,
-    iban:         IBAN,
-    ort_zahlung:  '8050 Zürich',
-    zweck:        (isGruppe ? 'Gruppentraining' : 'Abo') + ' Private Boxing Zürich ' + datum,
-  };
-
-  const sendGia = emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_GIA, params);
-  sendGia
-    .then(() => {
-      // Show success
-      document.getElementById('buchung-form').style.display = 'none';
-      document.getElementById('success-iban').textContent = IBAN;
-      document.getElementById('success-betrag').textContent = preis;
-      document.getElementById('success-referenz').textContent = referenz;
-      document.getElementById('success-zweck').textContent = 'Abo Private Boxing Zürich ' + datum;
-      document.getElementById('buchung-success').classList.add('visible');
-    })
-    .catch(() => {
-      btn.disabled = false;
-      btn.textContent = 'JETZT BUCHEN →';
-      errEl.textContent = 'Fehler beim Senden. Bitte versuche es nochmal oder schreibe direkt an giacomo@privateboxingzurich.ch';
-      errEl.style.display = 'block';
-    });
-}
 
 window.onload = () => { setMode('gym'); setLang('de'); };
 
